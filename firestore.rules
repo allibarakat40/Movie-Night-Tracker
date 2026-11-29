@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /watchlist/{movieId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.title.size() > 0
+          && request.resource.data.title.size() < 300;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /sessions/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.hostId == request.auth.uid
+        && request.resource.data.code == code;
+      allow update, delete: if signedIn()
+        && resource.data.hostId == request.auth.uid;
+
+      match /participants/{userId} {
+        allow read: if signedIn();
+        allow create, update: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() < 60
+          && request.resource.data.mood is string
+          && request.resource.data.genre is string
+          && request.resource.data.preference is string
+          && request.resource.data.occasion is string;
+        allow delete: if signedIn() && request.auth.uid == userId;
+      }
+    }
+  }
+}

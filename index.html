@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!--
+  Movie Night Matcher
+  Stages 1 and 2: page structure and visual design.
+
+  The movies on this page are sample titles written in HTML.
+  Posters are original CSS artwork, not studio posters and not
+  images from a movie API. Search, filtering, matching, saving,
+  and accounts are laid out here and connected in later stages.
+-->
+<html lang="en">
+  <head>
+    <!-- Character set and viewport so text and layout scale correctly. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Movie Night Matcher helps you discover films to watch alone or with friends."
+    />
+    <meta name="theme-color" content="#07060b" />
+    <title>Movie Night Matcher</title>
+
+    <!--
+      Outfit is used for the interface. Cormorant Garamond is used for
+      headlines and the logo. If the fonts cannot load, the CSS fallbacks
+      still look clean.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Skip link lets keyboard users jump past the navigation. -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <!-- The nav landmark groups the logo, page links, and sign-in action. -->
+      <nav class="nav" aria-label="Primary">
+        <a class="logo" href="#home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">
+            Movie Night
+            <span>Matcher</span>
+          </span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+
+        <div class="nav-panel" id="primary-menu">
+          <ul class="nav-links">
+            <li>
+              <a href="#home" aria-current="page">Home</a>
+            </li>
+            <li>
+              <a href="#discover">Discover</a>
+            </li>
+            <li>
+              <a href="#matcher">Movie Matcher</a>
+            </li>
+            <li>
+              <a href="#watchlist">Watchlist</a>
+            </li>
+          </ul>
+
+          <!-- Sign-in will connect to Firebase in a later stage. -->
+          <a class="btn btn-sign-in" href="#sign-in">Sign In</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="status-banner" id="status-banner" hidden></div>
+
+    <main id="main-content">
+      <section class="view" id="view-home" data-view="home">
+        <div class="hero" id="home">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Movie Night Matcher</p>
+              <h1>Your Next Favourite Movie Starts Here.</h1>
+              <p class="lede">
+                Discover what is trending, search by title, and get recommendations
+                that follow the mood, the company, and the kind of night you actually want.
+              </p>
+              <form class="search-bar" id="hero-search" role="search">
+                <label class="visually-hidden" for="hero-query">Search movies</label>
+                <input id="hero-query" type="search" name="query" placeholder="Search by title" autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Search</button>
+              </form>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#discover">Discover Movies</a>
+                <a class="btn btn-ghost" href="#matcher">Match a movie</a>
+              </div>
+            </div>
+            <div class="hero-stage" id="hero-stage" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <section class="section section-tight" aria-labelledby="trending-heading">
+          <div class="container">
+            <div class="section-heading section-heading-row">
+              <div>
+                <p class="eyebrow">Now screening</p>
+                <h2 id="trending-heading">Trending movies</h2>
+              </div>
+              <a class="text-link" href="#discover">Browse all</a>
+            </div>
+            <div id="home-trending"></div>
+          </div>
+        </section>
+
+        <section class="section section-tight" aria-labelledby="popular-heading">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Audience favourites</p>
+              <h2 id="popular-heading">Popular movies</h2>
+            </div>
+            <div id="home-popular"></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="genre-heading">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Discover</p>
+              <h2 id="genre-heading">Browse by genre</h2>
+              <p>Start with the kind of night you want, then refine it on the discover page.</p>
+            </div>
+            <ul class="genre-list" id="home-genres"></ul>
+          </div>
+        </section>
+
+        <section class="section section-tight" aria-labelledby="featured-heading">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Picked by the matcher</p>
+              <h2 id="featured-heading">Featured recommendations</h2>
+              <p>Scored for a relaxed, highly rated solo night. Open Movie Matcher to change the brief.</p>
+            </div>
+            <div id="home-featured"></div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="promo-heading">
+          <div class="container">
+            <div class="promo">
+              <div>
+                <p class="eyebrow">Movie Matcher</p>
+                <h2 id="promo-heading">Tell us the mood of the room.</h2>
+                <p>
+                  Choose a feeling, a genre, and who is watching. The matcher scores real catalogue
+                  titles and explains every recommendation.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#matcher">Start matching</a>
+                  <a class="btn btn-ghost" href="#group">Plan a group night</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-discover" data-view="discover" hidden>
+        <div class="container section">
+          <div class="section-heading">
+            <p class="eyebrow">Discover</p>
+            <h2>Find a movie</h2>
+            <p>Search by title, filter by genre, and sort by popularity or rating.</p>
+          </div>
+          <form class="search-bar" id="discover-form" role="search">
+            <label class="visually-hidden" for="discover-query">Search movies</label>
+            <input id="discover-query" type="search" name="query" placeholder="Search by title" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="chip-row" id="genre-filters" role="group" aria-label="Filter by genre"></div>
+          <div class="toolbar">
+            <label class="field field-inline" for="sort-select">
+              Sort
+              <select id="sort-select">
+                <option value="popularity">Popularity</option>
+                <option value="rating">Rating</option>
+              </select>
+            </label>
+            <p id="discover-count" class="toolbar-note" aria-live="polite"></p>
+          </div>
+          <div id="discover-grid"></div>
+          <div class="load-row">
+            <button class="btn btn-ghost" id="load-more" type="button" hidden>Load more</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-movie" data-view="movie" hidden>
+        <div class="container section" id="movie-root"></div>
+      </section>
+
+      <section class="view" id="view-matcher" data-view="matcher" hidden>
+        <div class="container section">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Movie Matcher</p>
+              <h2 id="matcher-heading">Build a brief for tonight</h2>
+              <p>Recommendations are scored from genre, mood, rating, popularity, and the occasion. Nothing here is a random shuffle.</p>
+            </div>
+            <a class="btn btn-ghost" href="#group">Group movie night</a>
+          </div>
+
+          <div class="matcher-layout">
+            <form class="panel matcher-form" id="matcher-form">
+              <fieldset>
+                <legend>Mood</legend>
+                <div class="choice-grid" id="mood-choices"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Genre</legend>
+                <div class="choice-grid" id="genre-choices"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Movie preference</legend>
+                <div class="choice-grid" id="preference-choices"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Viewing occasion</legend>
+                <div class="choice-grid" id="occasion-choices"></div>
+              </fieldset>
+              <button class="btn btn-primary" type="submit">Find matches</button>
+            </form>
+            <div class="panel match-results" id="match-results" aria-live="polite">
+              <p class="eyebrow">Your matches</p>
+              <h3>Nothing picked yet</h3>
+              <p>Choose the mood of the night and run the matcher. Each result will show the points behind it.</p>
+            </div>
+          </div>
+
+          <details class="how-it-works">
+            <summary>How matching works</summary>
+            <p>
+              The app asks TMDB, or the built-in catalogue in demo mode, for films in the right genre and era.
+              Each title then earns points for mood, genre, viewer rating, popularity, your preference, and the occasion.
+              Higher scores are shown first, with the reasons listed beside the poster.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="view" id="view-group" data-view="group" hidden>
+        <div class="container section">
+          <div class="section-heading">
+            <p class="eyebrow">Group movie night</p>
+            <h2>Match more than one taste</h2>
+            <p id="group-mode-note"></p>
+          </div>
+          <div id="group-root"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-watchlist" data-view="watchlist" hidden>
+        <div class="container section">
+          <div class="section-heading">
+            <p class="eyebrow">Your collection</p>
+            <h2>Watchlist</h2>
+            <p id="watchlist-note"></p>
+          </div>
+          <div id="watchlist-root"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-account" data-view="account" hidden>
+        <div class="container section">
+          <div id="account-root"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="logo" href="#home">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span class="logo-text">Movie Night <span>Matcher</span></span>
+          </a>
+          <p>A cinematic way to pick what to watch, whether you are deciding alone or with friends.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#discover">Discover</a></li>
+            <li><a href="#matcher">Movie Matcher</a></li>
+            <li><a href="#group">Group night</a></li>
+            <li><a href="#watchlist">Watchlist</a></li>
+            <li><a href="#sign-in">Sign In</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Data</h2>
+          <p>
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
+            Posters and live catalogues appear after you add an API key.
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>Movie Night Matcher</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="config.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

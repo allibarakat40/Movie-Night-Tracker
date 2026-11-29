@@ -1,0 +1,15 @@
+.DS_Store
+.firebase/
+firebase-debug.log
+node_modules/
+*.log
+
+# Private API keys and configuration
+config.js
+.env
+.env.*
+!.env.example
+
+# Firebase private credentials
+*-service-account*.json
+service-account*.json
