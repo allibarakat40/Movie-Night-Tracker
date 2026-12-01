@@ -190,16 +190,18 @@ function renderAuthControls(user) {
 
 function renderStatus() {
   const banner = document.querySelector("#status-banner");
-  const { status } = firebaseState();
+  const { status, tested } = firebaseState();
   if (sessionStorage.getItem("mnm-hide-status")) {
     banner.hidden = true;
+    banner.innerHTML = "";
     return;
   }
   const notes = [];
   if (!isTmdbLive()) notes.push("Demo catalogue — add a TMDB key in config.js for live movies, posters, and trailers.");
-  if (status !== "ready") notes.push("Accounts and shared nights are in local demonstration mode until Firebase is configured and the connection test passes.");
+  if (tested && status !== "ready") notes.push("Accounts and shared nights are in local demonstration mode until Firebase is configured and the connection test passes.");
   if (!notes.length) {
     banner.hidden = true;
+    banner.innerHTML = "";
     return;
   }
   banner.hidden = false;
@@ -975,6 +977,8 @@ function bindEvents() {
       }
     }
   });
+
+  window.addEventListener("mnm:tmdb-live", renderStatus);
 
   window.addEventListener("hashchange", () => {
     renderRoute();

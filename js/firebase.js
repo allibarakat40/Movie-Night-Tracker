@@ -29,7 +29,7 @@ async function testApiKey(apiKey) {
     });
     const body = await response.json().catch(() => ({}));
     const message = body?.error?.message || "";
-    return !message.includes("API_KEY_INVALID");
+    return response.ok && !message.includes("API_KEY_INVALID") && !message.includes("CONFIGURATION_NOT_FOUND");
   } catch {
     return false;
   }
@@ -40,7 +40,8 @@ export async function initFirebase() {
   if (!config) {
     status = "missing";
     enabled = false;
-    return { enabled, status };
+    tested = true;
+    return { enabled, status, tested };
   }
 
   try {
@@ -48,7 +49,8 @@ export async function initFirebase() {
     if (!keyWorks) {
       status = "invalid";
       enabled = false;
-      return { enabled, status };
+      tested = true;
+      return { enabled, status, tested };
     }
     const { initializeApp } = await import(`${CDN}/firebase-app.js`);
     const { getAuth } = await import(`${CDN}/firebase-auth.js`);
@@ -63,6 +65,7 @@ export async function initFirebase() {
     console.warn("Firebase could not be initialised.", error);
     enabled = false;
     status = "error";
+    tested = true;
   }
 
   return { enabled, status, tested };

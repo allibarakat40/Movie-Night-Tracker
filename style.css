@@ -30,11 +30,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   font-family: var(--font-ui);
   color: var(--text);
   background:
@@ -342,6 +344,10 @@ a.btn {
   background: #1b1528;
   color: var(--violet-soft);
   font-size: 0.92rem;
+}
+
+.status-banner[hidden] {
+  display: none;
 }
 
 .status-banner button {
@@ -1069,6 +1075,12 @@ h3 {
   }
 }
 
+@media (min-width: 761px) and (max-width: 980px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
   .nav {
     position: relative;
@@ -1142,6 +1154,63 @@ h3 {
   .status-banner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .genre-list,
+  .detail-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rail {
+    grid-auto-columns: minmax(150px, 170px);
+  }
+
+  .panel:has(.people-table) {
+    overflow-x: auto;
+  }
+
+  .people-table {
+    min-width: 560px;
+    font-size: 0.85rem;
+  }
+
+  .people-table th,
+  .people-table td {
+    padding: 8px 6px;
+  }
+
+  .choice,
+  .chip {
+    min-height: 44px;
+  }
+
+  .icon-btn {
+    min-height: 40px;
+  }
+
+  .art span,
+  .art-fallback-title {
+    font-size: clamp(1.1rem, 5.5vw, 1.6rem);
+  }
+
+  .nav-panel .nav-links a {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .hero-actions .btn,
+  .code-banner .btn,
+  .inline-form .btn {
+    width: 100%;
+  }
+
+  .match-row {
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
   }
 }
 

@@ -69,8 +69,8 @@
             </li>
           </ul>
 
-          <!-- Sign-in will connect to Firebase in a later stage. -->
-          <a class="btn btn-sign-in" href="#sign-in">Sign In</a>
+          <!-- Auth controls are rendered here by js/app.js (Register / Sign In, or profile when signed in). -->
+          <div class="nav-auth" id="nav-auth"></div>
         </div>
       </nav>
     </header>
@@ -296,14 +296,13 @@
             <li><a href="#matcher">Movie Matcher</a></li>
             <li><a href="#group">Group night</a></li>
             <li><a href="#watchlist">Watchlist</a></li>
-            <li><a href="#sign-in">Sign In</a></li>
+            <li><a href="#signin">Sign In</a></li>
           </ul>
         </nav>
         <div>
           <h2>Data</h2>
           <p>
             This product uses the TMDB API but is not endorsed or certified by TMDB.
-            Posters and live catalogues appear after you add an API key.
           </p>
         </div>
       </div>

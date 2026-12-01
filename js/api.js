@@ -4,6 +4,8 @@ import { genreName } from "./catalog.js";
 const IMAGE_BASE = "https://image.tmdb.org/t/p";
 let live = false;
 let probed = false;
+let lastProbeAt = 0;
+const PROBE_RETRY_MS = 10000;
 
 export function isTmdbLive() {
   return live;
@@ -64,20 +66,28 @@ async function tmdb(path, params = {}) {
 }
 
 export async function probeTmdb() {
-  if (probed) return live;
+  if (live) return true;
+  if (probed && Date.now() - lastProbeAt < PROBE_RETRY_MS) return false;
   probed = true;
+  lastProbeAt = Date.now();
   if (!configKey()) {
     live = false;
     return false;
   }
   try {
     await tmdb("/configuration");
-    live = true;
-  } catch (error) {
-    live = false;
-    console.warn("TMDB probe failed, using the demo catalogue.", error);
+  } catch {
+    try {
+      await tmdb("/movie/popular", { page: 1 });
+    } catch (error) {
+      live = false;
+      console.warn("TMDB probe failed, using the demo catalogue.", error);
+      return false;
+    }
   }
-  return live;
+  live = true;
+  window.dispatchEvent(new Event("mnm:tmdb-live"));
+  return true;
 }
 
 export function posterUrl(path, size = "w500") {
